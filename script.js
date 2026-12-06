@@ -1,7 +1,6 @@
 const canvas = document.getElementById("canvas");
 const sound = document.getElementById("sound");
 const keys = document.querySelectorAll(".key");
-let timer;
 
 function playSound() {
   sound.cloneNode().play().catch(function () {});
@@ -27,11 +26,9 @@ window.addEventListener("keydown", function (event) {
   key.classList.remove("fade");
   key.classList.add("on");
   playSound();
+  canvas.classList.remove("hit");
+  void canvas.offsetWidth;
   canvas.classList.add("hit");
-  clearTimeout(timer);
-  timer = setTimeout(function () {
-    canvas.classList.remove("hit");
-  }, 100);
 });
 
 window.addEventListener("keyup", function (event) {

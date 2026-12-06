@@ -10,12 +10,13 @@ body {
   inset: 0;
 }
 
-#canvas {
-  transition: transform 0.15s ease-out;
+#canvas.hit {
+  animation: bounce 0.22s ease-out;
 }
 
-#canvas.hit {
-  transform: scale(1.025);
+@keyframes bounce {
+  0%, 100% { transform: scale(1); }
+  35% { transform: scale(1.025); }
 }
 
 #colors {
